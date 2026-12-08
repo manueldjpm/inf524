@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Consulta de Calificaciones | INF5240-3 - UASD</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            uasd: {
+              blue: '#003366',
+              dark: '#002244',
+              light: '#004b93',
+              gold: '#D4AF37',
+              amber: '#F59E0B',
+              soft: '#F0F4F8'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Barra Superior Institucional -->
+  <header class="bg-[#003366] text-white shadow-lg border-b-4 border-amber-400">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <!-- Escudo / Icono Académico SVG -->
+        <div class="w-12 h-12 rounded-xl bg-white/10 border border-amber-300/40 flex items-center justify-center shrink-0 shadow-inner">
+          <svg class="w-7 h-7 text-amber-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14v7" />
+          </svg>
+        </div>
+        <div>
+          <span class="inline-block text-xs font-semibold uppercase tracking-wider text-amber-300">
+            Universidad Autónoma de Santo Domingo (UASD)
+          </span>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white">
+            Portal de Calificaciones &bull; INF5240-3
+          </h1>
+        </div>
+      </div>
+
+      <div class="text-center sm:text-right">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#002244] text-amber-200 border border-amber-400/30">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Acta Oficial Activa
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenido Principal -->
+  <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 space-y-6">
+
+    <!-- Tarjeta de Consulta por Matrícula -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 sm:p-8">
+      <div class="max-w-2xl mx-auto text-center mb-6">
+        <h2 class="text-xl sm:text-2xl font-bold text-[#003366]">Consulta Individual de Calificaciones</h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-1">
+          Introduce tu matrícula universitaria para visualizar el desglose detallado de tus evaluaciones, tareas y foros.
+        </p>
+      </div>
+
+      <form id="searchForm" class="max-w-xl mx-auto" novalidate>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <div class="relative flex-grow">
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2" />
+              </svg>
+            </div>
+            <input
+              type="text"
+              id="matriculaInput"
+              autocomplete="off"
+              placeholder="Ej: 100000000 o AA0000"
+              aria-label="Matrícula del estudiante"
+              class="w-full pl-11 pr-4 py-3.5 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#003366] focus:border-[#003366] text-base font-medium transition"
+            />
+          </div>
+          <button
+            type="submit"
+            class="px-6 py-3.5 rounded-xl bg-[#003366] hover:bg-[#002244] active:scale-[0.99] text-white font-semibold shadow-sm hover:shadow transition flex items-center justify-center gap-2 shrink-0 cursor-pointer"
+          >
+            <svg class="w-5 h-5 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+            </svg>
+            <span>Consultar Calificación</span>
+          </button>
+        </div>
+
+        <!-- Ejemplo genérico -->
+        <div class="mt-3 text-center text-xs sm:text-sm text-slate-500">
+          Ejemplo: <span class="font-semibold text-slate-700">100000000</span> o <span class="font-semibold text-slate-700">AA0000</span>
+        </div>
+      </form>
+
+      <!-- Alerta de Error de Búsqueda -->
+      <div id="searchError" class="hidden max-w-xl mx-auto mt-5 rounded-xl bg-red-50 border border-red-200 p-4 flex items-start gap-3 text-red-800">
+        <svg class="w-5 h-5 text-red-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86l-7.5 13A1 1 0 003.66 18h16.68a1 1 0 00.87-1.5l-7.5-13a1 1 0 00-1.74 0z" />
+        </svg>
+        <div class="text-sm">
+          <p class="font-semibold">Matrícula no encontrada</p>
+          <p id="searchErrorMsg" class="text-red-700 mt-0.5">
+            No se encontró ningún registro con la matrícula ingresada en la sección INF5240-3. Verifica los caracteres e inténtalo de nuevo.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vista de Resultados del Estudiante -->
+    <section id="resultSection" class="hidden space-y-6 transition-all duration-300">
+
+      <!-- Encabezado del Estudiante + Total del Curso -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+        <div class="bg-gradient-to-r from-[#003366] to-[#004b93] px-6 py-5 text-white flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-300 mb-1">
+              <span>Asignatura: INF5240-3</span>
+              <span>&bull;</span>
+              <span id="studentMatriculaBadge" class="bg-white/15 px-2.5 py-0.5 rounded-md text-white">Matrícula: ---</span>
+            </div>
+            <h3 id="studentFullName" class="text-2xl sm:text-3xl font-bold tracking-tight">
+              Nombre del Estudiante
+            </h3>
+          </div>
+
+          <!-- Tarjeta de Nota Final -->
+          <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl px-5 py-3.5 flex items-center justify-between md:justify-end gap-4 shrink-0">
+            <div>
+              <p class="text-xs uppercase tracking-wider text-blue-100 font-medium">Total del curso (Real)</p>
+              <div class="flex items-baseline gap-2 mt-0.5">
+                <span id="studentTotalScore" class="text-3xl font-extrabold text-white">0.00</span>
+                <span class="text-xs text-blue-200 font-medium">/ 100 pts</span>
+              </div>
+            </div>
+            <div id="studentStatusBadge" class="px-3.5 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wide shadow-sm">
+              Estado
+            </div>
+          </div>
+        </div>
+
+        <!-- Desglose en 3 Categorías -->
+        <div class="p-6 sm:p-8 space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+            <!-- Categoría 1: Foros -->
+            <div class="bg-slate-50/80 rounded-xl border border-slate-200 p-5 flex flex-col">
+              <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-200">
+                <div class="flex items-center gap-2">
+                  <span class="w-8 h-8 rounded-lg bg-[#003366]/10 text-[#003366] flex items-center justify-center">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" />
+                    </svg>
+                  </span>
+                  <h4 class="font-bold text-[#003366] text-base">Foros</h4>
+                </div>
+                <span class="text-xs font-medium text-slate-500">6 actividades</span>
+              </div>
+              <div id="forosList" class="space-y-2.5 flex-grow"></div>
+            </div>
+
+            <!-- Categoría 2: Tareas -->
+            <div class="bg-slate-50/80 rounded-xl border border-slate-200 p-5 flex flex-col">
+              <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-200">
+                <div class="flex items-center gap-2">
+                  <span class="w-8 h-8 rounded-lg bg-amber-500/15 text-amber-700 flex items-center justify-center">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                  </span>
+                  <h4 class="font-bold text-[#003366] text-base">Tareas</h4>
+                </div>
+                <span class="text-xs font-medium text-slate-500">6 actividades</span>
+              </div>
+              <div id="tareasList" class="space-y-2.5 flex-grow"></div>
+            </div>
+
+            <!-- Categoría 3: Evaluaciones -->
+            <div class="bg-slate-50/80 rounded-xl border border-slate-200 p-5 flex flex-col">
+              <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-200">
+                <div class="flex items-center gap-2">
+                  <span class="w-8 h-8 rounded-lg bg-emerald-600/10 text-emerald-700 flex items-center justify-center">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                    </svg>
+                  </span>
+                  <h4 class="font-bold text-[#003366] text-base">Evaluaciones</h4>
+                </div>
+                <span class="text-xs font-medium text-slate-500">2 exámenes</span>
+              </div>
+              <div id="evaluacionesList" class="space-y-2.5 flex-grow"></div>
+
+              <div class="mt-4 pt-3 border-t border-slate-200 text-xs text-slate-500 leading-relaxed">
+                Nota: Los valores marcados con <span class="inline-block px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold">Sin calificación (-)</span> indican ausencia de puntuación registrada en el acta.
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Botón para abrir la sección de reporte -->
+          <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-sm text-slate-600 text-center sm:text-left">
+              ¿Notas alguna actividad entregada que aparece sin calificación?
+            </p>
+            <button
+              type="button"
+              id="toggleReportBtn"
+              class="w-full sm:w-auto px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-[0.99] text-slate-950 font-bold text-sm shadow-sm hover:shadow transition flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+              </svg>
+              <span>Reportar tarea o foro no calificado</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sección de Reporte Desplegable -->
+      <div id="reportSection" class="hidden bg-white rounded-2xl shadow-md border-2 border-amber-300/80 p-6 sm:p-8 space-y-6">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800 text-xs font-bold uppercase tracking-wider mb-1">
+              Solicitud de Revisión Manual
+            </span>
+            <h3 class="text-xl sm:text-2xl font-bold text-[#003366]">
+              Reportar tarea o foro no calificado
+            </h3>
+            <p class="text-sm sm:text-base text-slate-700 mt-1.5">
+              Si enviaste una tarea o foro y el maestro por error no te calificó, marcalas aquí y envía el reporte, puedes colocar un comentario
+            </p>
+          </div>
+          <button
+            type="button"
+            id="closeReportBtn"
+            title="Cerrar formulario de reporte"
+            class="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition cursor-pointer"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Recuadro de Advertencia Obligatoria -->
+        <div class="rounded-xl bg-amber-50 border-l-4 border-amber-500 p-4 flex items-start gap-3">
+          <svg class="w-6 h-6 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+          <p class="text-sm font-medium text-amber-950 leading-relaxed">
+            Ojo: Sólo márcala si estás seguro de que ya realizaste la actividad, ya que el maestro revisará tu caso manualmente y no puede perder tiempo revisando reportes no válidos.
+          </p>
+        </div>
+
+        <!-- Formulario de Selección de Actividades -->
+        <form id="reportForm" class="space-y-6" novalidate>
+          <div>
+            <label class="block text-sm font-bold text-[#003366] mb-3">
+              Selecciona las actividades a revisar:
+            </label>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <!-- Columna Foros -->
+              <div class="bg-slate-50 rounded-xl border border-slate-200 p-4">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-[#003366] mb-3 pb-2 border-b border-slate-200">
+                  Foros del Curso
+                </h4>
+                <div id="reportForosCheckboxes" class="space-y-2"></div>
+              </div>
+
+              <!-- Columna Tareas -->
+              <div class="bg-slate-50 rounded-xl border border-slate-200 p-4">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-[#003366] mb-3 pb-2 border-b border-slate-200">
+                  Tareas del Curso
+                </h4>
+                <div id="reportTareasCheckboxes" class="space-y-2"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Número de WhatsApp (Obligatorio) -->
+          <div>
+            <label for="reportWhatsapp" class="block text-sm font-bold text-[#003366] mb-1.5">
+              Número de WhatsApp <span class="text-red-600 font-semibold">(Obligatorio)</span>
+            </label>
+            <div class="relative">
+              <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-emerald-600">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+              </div>
+              <input
+                type="tel"
+                id="reportWhatsapp"
+                required
+                autocomplete="tel"
+                placeholder="Ej: 809-000-0000 o 829-000-0000"
+                class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#003366] focus:border-[#003366] font-medium transition"
+              />
+            </div>
+            <p class="text-xs text-slate-500 mt-1">
+              El maestro utilizará este número en caso de necesitar contactarte sobre tu revisión.
+            </p>
+          </div>
+
+          <!-- Comentario Opcional -->
+          <div>
+            <label for="reportComment" class="block text-sm font-bold text-[#003366] mb-1.5">
+              Comentario adicional <span class="font-normal text-slate-500">(opcional)</span>
+            </label>
+            <textarea
+              id="reportComment"
+              rows="3"
+              placeholder="Escribe aquí cualquier detalle útil (ej. fecha aproximada en que subiste la entrega o participación en el foro)..."
+              class="w-full rounded-xl border border-slate-300 p-3.5 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#003366] focus:border-[#003366] transition"
+            ></textarea>
+          </div>
+
+          <!-- Alerta de validación del formulario de reporte -->
+          <div id="reportValidationAlert" class="hidden rounded-xl bg-red-50 border border-red-200 p-3.5 text-sm text-red-800 flex items-center gap-2.5">
+            <svg class="w-5 h-5 text-red-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="reportValidationMsg">Debes marcar al menos una tarea o foro antes de enviar el informe.</span>
+          </div>
+
+          <!-- Botón de Envío -->
+          <div class="flex flex-col sm:flex-row items-center justify-end gap-3">
+            <button
+              type="submit"
+              id="submitReportBtn"
+              class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-[#003366] hover:bg-[#002244] disabled:opacity-60 disabled:cursor-not-allowed active:scale-[0.99] text-white font-bold text-sm shadow-sm hover:shadow transition flex items-center justify-center gap-2.5 cursor-pointer"
+            >
+              <svg id="submitBtnIcon" class="w-5 h-5 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <svg id="submitBtnSpinner" class="hidden w-5 h-5 text-amber-300 animate-spin" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+              </svg>
+              <span id="submitBtnText">Enviar informe al maestro</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Alerta de Error de Envío Formspree (con respaldo) -->
+        <div id="emailErrorPanel" class="hidden rounded-2xl bg-red-50 border border-red-200 p-5 sm:p-6 space-y-4">
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-xl bg-red-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86l-7.5 13A1 1 0 003.66 18h16.68a1 1 0 00.87-1.5l-7.5-13a1 1 0 00-1.74 0z" />
+              </svg>
+            </div>
+            <div>
+              <h4 class="font-bold text-red-950 text-base">
+                No se pudo completar el envío automático
+              </h4>
+              <p id="emailErrorMessage" class="text-xs sm:text-sm text-red-800 mt-0.5">
+                Ocurrió un problema de conexión o límite al enviar el formulario. Por favor, copia el informe a continuación y envíalo manualmente desde tu correo a <strong>bcastillo59@uasd.edu.do</strong>.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl border border-red-200 p-4 text-xs sm:text-sm">
+            <pre id="errorFallbackBody" class="whitespace-pre-wrap font-sans text-slate-700 leading-relaxed"></pre>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button
+              type="button"
+              id="copyFallbackBtn"
+              class="px-4 py-2.5 rounded-xl bg-red-700 hover:bg-red-800 active:scale-[0.99] text-white font-semibold text-xs sm:text-sm shadow-sm transition flex items-center gap-2 cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span>Copiar informe para enviar manualmente</span>
+            </button>
+            <span id="copyFallbackFeedback" class="hidden text-xs font-bold text-red-900 bg-red-200/80 px-3 py-1.5 rounded-lg">
+              ¡Informe copiado al portapapeles!
+            </span>
+          </div>
+        </div>
+
+        <!-- Panel de Confirmación Exitosa -->
+        <div id="emailConfirmationPanel" class="hidden rounded-2xl bg-emerald-50/90 border border-emerald-200 p-5 sm:p-6 space-y-4">
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <div>
+              <h4 class="font-bold text-emerald-950 text-base">
+                ¡Reporte enviado directamente al correo del maestro!
+              </h4>
+              <p class="text-xs sm:text-sm text-emerald-800 mt-0.5">
+                Tu solicitud de revisión ha sido enviada exitosamente a <strong>bcastillo59@uasd.edu.do</strong>. No necesitas realizar ninguna acción adicional; puedes guardar o copiar el comprobante abajo.
+              </p>
+            </div>
+          </div>
+
+          <!-- Vista Previa del Comprobante -->
+          <div class="bg-white rounded-xl border border-emerald-200 p-4 space-y-2 text-xs sm:text-sm">
+            <div class="border-b border-slate-100 pb-2 space-y-1">
+              <p><span class="font-bold text-slate-600">Destinatario:</span> <span class="text-slate-900 font-medium">bcastillo59@uasd.edu.do</span></p>
+              <p><span class="font-bold text-slate-600">Asunto:</span> <span id="previewEmailSubject" class="text-slate-900 font-medium"></span></p>
+            </div>
+            <pre id="previewEmailBody" class="whitespace-pre-wrap font-sans text-slate-700 leading-relaxed pt-1"></pre>
+          </div>
+
+          <!-- Botón Copiar Comprobante -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button
+              type="button"
+              id="copyReportBtn"
+              class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 active:scale-[0.99] text-white font-semibold text-xs sm:text-sm shadow-sm transition flex items-center gap-2 cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span>Copiar comprobante</span>
+            </button>
+            <span id="copySuccessFeedback" class="hidden text-xs font-bold text-emerald-800 bg-emerald-200/70 px-3 py-1.5 rounded-lg">
+              ¡Comprobante copiado al portapapeles!
+            </span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Pie de Página Institucional -->
+  <footer class="bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p>Universidad Autónoma de Santo Domingo (UASD) &bull; Asignatura INF5240-3</p>
+      <p>Contacto docente: <span class="font-semibold text-[#003366]">bcastillo59@uasd.edu.do</span></p>
+    </div>
+  </footer>
+
+  <!-- Lógica de Datos e Interacción -->
+  <script>
+    // Base de datos exacta de los 58 estudiantes de INF5240-3
+    const STUDENTS_DATA = [
+      {"Matrícula": "100647724", "Nombre": "Karina", "Apellido(s)": "Abreu Abreu", "Tarea 1": 4.25, "Foro 2": 4, "Tarea 2": 4, "Foro 3": 4, "Tarea 3": 5, "Foro 4": 4, "Tarea 4": 5, "Foro 5": 4, "Tarea 5": 5, "Foro 6": 4, "Tarea 6": 20, "1 Parcial": 15, "Ex. Final": 14.21, "Foro 1": "-", "Total del curso (Real)": 92.46},
+      {"Matrícula": "100686621", "Nombre": "Laysha Yordelis", "Apellido(s)": "Adames Mendez", "Tarea 1": 5, "Foro 2": 4, "Tarea 2": 4.5, "Foro 3": 4, "Tarea 3": 5, "Foro 4": 3, "Tarea 4": 5, "Foro 5": 4, "Tarea 5": 5, "Foro 6": 4, "Tarea 6": 20, "1 Parcial": 12.63, "Ex. Final": 12.63, "Foro 1": 3, "Total del curso (Real)": 91.76},
+      {"Matrícula": "100339503", "Nombre": "Jazmin", "Apellido(s)": "Alcantara Montero", "Tarea 1": 4.75, "Foro 2": 4, "Tarea 2": 4, "Foro 3": 3, "Tarea 3": 5, "Foro 4": 3, "Tarea 4": 5, "Foro 5": "-", "Tarea 5": 5, "Foro 6": "-", "Tarea 6": 20, "1 Parcial": "-", "Ex. Final": "-", "Foro 1": 3, "Total del curso (Real)": 56.75},
+      {"Matrícula": "100697219", "Nombre": "Cristofer Reynaldo", "Apellido(s)": "Almonte Gomez", "Tarea 1": 4.75, "Foro 2": 4, "Tarea 2": 4, "Foro 3": 4, "Tarea 3": 5, "Foro 4": 4, "Tarea 4": 5, "Foro 5": "-", "Tarea 5": 5, "Foro 6": 4, "Tarea 6": 20, "1 Parcial": 13.42, "Ex. Final": 15, "Foro 1": 3, "Total del curso (Real)": 91.17},
+      {"Matrícula": "100577361", "Nombre": "Oscar Leonel", "Apellido(s)": "Amparo Castillo", "Tarea 1": 5, "Foro 2": "-", "Tarea 2": 5, "Foro 3": "-", "Tarea 3": 5, "Foro 4": "-", "Tarea 4": 5, "Foro 5": 4, "Tarea 5": "-", "Foro 6": "-", "Tarea 6": 20, "1 Parcial": 15, "Ex. Final": "-", "Foro 1": "-", "Total del curso (Real)": 59.0},
+      {"Matrícula": "100508361", "Nombre": "Yanilsa", "Apellido(s)": "Barett Forchue", "Tarea 1": 4.75, "Foro 2": 2, "Tarea 2": 4, "Foro 3": 4, "Tarea 3": 5, "Foro 4": 3, "Tarea 4": 5, "Foro 5": "-", "Tarea 5": 5, "Foro 6": "-", "Tarea 6": 20, "1 Parcial": 15, "Ex. Final": 14.21, "Foro 1": 3, "Total del curso (Real)": 84.96},
+      {"Matrícula": "100371539", "Nombre": "Luz Elizabeth", "Apellido(s)": "Benjamin Soriano", "Tarea 1": "-", "Foro 2": 4, "Tarea 2": 5, "Foro 3": 4, "Tarea 3": 5, "Foro 4": 4, "Tarea 4": 5, "Foro 5": 4, "Tarea 5": 5, "Foro 6": 4, "Tarea 6": 20, "1 Parcial": 12.63, "Ex. Final": 13.42, "Foro 1": "-", "Total del curso (Real)": 86.05},
+      {"Matrícula": "fw9945", "Nombre": "Jimmy Alexander", "Apellido(s)": "Bonilla", "Tarea 1": 5, "Foro 2": 4, "Tarea 2": 4.5, "Foro 3": 4, "Tarea 3": 5, "Foro 4": 4, "Tarea 4": 5, "Foro 5": 4, "Tarea 5": 5, "Foro 6": 4, "Tarea 6": 20, "1 Parcial": 15, "Ex. Final": 14.21, "Foro 1": 3, "Total del curso (Real)": 96.71},
+      {"Matrícula": "100678119", "Nombre": "Diani", "Apellido(s)": "Brito Ciriaco", "Tarea 1": 5, "Foro 2": 4, "Tarea 2": 5, "Foro 3": 4, "Tarea 3": 5, "Foro 4": 4, "Tarea 4": 5, "Foro 5": 4, "Tarea 5": 5, "Foro 6": 4, "Tarea 6": 20, "1 Parcial": 13.42, "Ex. Final": 13.42, "Foro 1": 3, "Total del curso (Real)": 94.84},
+      {"Matrícula": "100703036", "Nombre": "Gelsi Miguel", "Apellido(s)": "Brito Guzman", "Tarea 1": 4.5, "Foro 2": 4, "Tarea 2": 5, "Foro 3": 4, "Tarea 3": 5, "Foro 4": 4, "Tarea 4": 5, "Foro 5": 4, "Tarea 5": "-", "Foro 6": 4, "Tarea 6": 20, "1 Parcial": 15, "Ex. Final": 15, "Foro 1": "-", "Total del curso (Real)": 89.5},
+      {"Matrícula": "100479123", "Nombre": "Jennfry Enrique", "Apellido(s)": "Calderon De Jesus", "Tarea 1": 4.25, "Foro 2": "-", "Tarea 2": 4.5, "Foro 3": 4, "Tarea 3": 5, "Foro 4": 3, "Tarea 4": 5, "Foro 5": "-", "Tarea 5": 5, "Foro 6": "-", "Tarea 6": 20, "1 Parcial": 15, "Ex. Final": "-", "Foro 1": 3, "Total del curso (Real)": 68.75},
+      {"Matrícula": "100594124", "Nombre": "Jesus Simon", "Apellido(s)": "Calzado Garcia", "Tarea 1": 5, "Foro 2": 4, "Tarea 2": 5, "Foro 3": 4, "Tarea 3": 5, "Foro 4": 4, "Tarea 4": 5, "Foro 5": 4, "Tarea 5": 5, "Foro 6": 4, "Tarea 6": 20, "1 Parcial": 14.21, "Ex. Final": 14.21, "Foro 1": 3, "Total del curso (Real)": 96.42},
+      {"Matrícula": "100691421", "Nombre": "Angel Emmanuel", "Apellido(s)": "Castillo Rondon", "Tarea 1": 5, "Foro 2": 4, "Tarea 2": "-", "Foro 3": 4, "Tarea 3": 5, "Foro 4": 4, "Tarea 4": 5, "Foro 5": 4, "Tarea 5": 5, "Foro 6": 4, "Tarea 6": 20, "1 Parcial": 13.42, "Ex. Final": 15, "Foro 1": 3, "Total del curso (Real)": 91.42},
+      {"Matrícula": "100697481", "Nombre": "Angel Alexander", "Apellido(s)": "Cespedes Del Carmen", "Tarea 1": 4.5, "Foro 2": 4, "Tarea 2": 3, "Foro 3": 4, "Tarea 3": 5, "Foro 4": 4, "Tarea 4": 5, "Foro 5": 4, "Tarea 5": 5, "Foro 6": 4, "Tarea 6": 20, "1 Parcial": 13.42, "Ex. Final": 14.21, "Foro 1": 2, "Total del curso (Real)": 92.13},
+      {"Matrícula": "100583042", "Nombre": "Manuel Alejandro", "Apellido(s)": "Cordero Mesa", "Tarea 1": 5, "Foro 2": 4, "Tarea 2": 5, "Foro 3": 4, "Tarea 3": 5, "Foro 4": 4, "Tarea 4": 5, "Foro 5": 4, "Tarea 5": 5, "Foro 6": 4, "Tarea 6": 20, "1 Parcial": 15, "Ex. Final": 14.21, "Foro 1": 3, "Total del curso (Real)": 97.21},
+      {"Matrícula": "100579574", "Nombre": "Jaison", "Apellido(s)": "Cueva Feliz", "Tarea 1": "-", "Foro 2": 4, "Tarea 2": 3, "Foro 3": "-", "Tarea 3": 5, "Foro 4": "-", "Tarea 4": 5, "Foro 5": "-", "Tarea 5": 5, "Foro 6": "-", "Tarea 6": 20, "1 Parcial": 12.63, "Ex. Final": "-", "Foro 1": 3, "Total del curso (Real)": 57.63},
+      {"Matrícula": "100536093", "Nombre": "Altagracia Maria", "Apellido(s)": "De Los Santos De La Cruz", "Tarea 1": 4.75, "Foro 2": 4, "Tarea 2": 5, "Foro 3": "-", "Tarea 3": 5, "Foro 4": 3, "Tarea 4": 5, "Foro 5": "-", "Tarea 5": 5, "Foro 6": "-", "Tarea 6": 20, "1 Parcial": 14.21, "Ex. Final": 14.21, "Foro 1": 3, "Total del curso (Real)": 83.17},
+      {"Matrícula": "100630997", "Nombre": "Ricardo Angel", "Apellido(s)": "Del Rosario Figuereo", "Tarea 1": 4, "Foro 2": 4, "Tarea 2": 2, "Foro 3": 4, "Tarea 3": 5, "Foro 4": "-", "Tarea 4": 5, "Foro 5": 4, "Tarea 5": 5, "Foro 6": 4, "Tarea 6": 20, "1 Parcial": 13.42, "Ex. Final": 14.21, "Foro 1": 3, "Total del curso (Real)": 87.63},
+      {"Matrícula": "100520597", "Nombre": "Luis Rafael", "Apellido(s)": "Dominguez Perdomo", "Tarea 1": 4.5, "Foro 2": "-", "Tarea 2": 5, "Foro 3": "-", "Tarea 3": "-", "Foro 4": "-", "Tarea 4": 5, "Foro 5": "-", "Tarea 5": 5, "Foro 6": "-", "Tarea 6": 20, "1 Parcial": "-", "Ex. Final": 14.21, "Foro 1": "-", "Total del curso (Real)": 53.71},
+      {"Matrícula": "cf4123", "Nombre": "Francis Silverio", "Apellido(s)": "Fulgencio Jimenez", "Tarea 1": 3.5, "Foro 2": "-", "Tarea 2": 5, "Foro 3": "-", "Tarea 3": 5, "Foro 4": "-", "Tarea 4": 5, "Foro 5": 4, "Tarea 5": 5, "Foro 6": 4, "Tarea 6": 20, "1 Parcial": 15, "Ex. Final": 14.21, "Foro 1": 2, "Total del curso (Real)": 82.71},
+      {"Matrícula": "100492061", "Nombre": "Hugo Sdarllin", "Apellido(s)": "Garcia Perez", "Tarea 1": 5, "Foro 2": 4, "Tarea 2": 5, "Foro 3": 4, "Tarea 3": 5, "Foro 4": 4, "Tarea 4": 5, "Foro 5": 4, "Tarea 5": 5, "Foro 6": 4, "Tarea 6": 20, "1 Parcial": 15, "Ex. Final": 14.21, "Foro 1": 3, "Total del curso (Real)": 97.21},
+      {"Matrícula": "100461202", "Nombre": "Manuel Cecilio", "Apellido(s)": "Garcia Taveras", "Tarea 1": 4.25, "Foro 2": "-", "Tarea 2": 4, "Foro 3": 4, "Tarea 3": 5, "Foro 4": "-", "Tarea 4": "-", "Foro 5": "-", "Tarea 5": 5, "Foro 6": 4, "Tarea 6": 20, "1 Parcial": 14.21, "Ex. Final": 14.21, "Foro 1": 3, "Total del curso (Real)": 77.67},
+      {"Matrícula": "CH8244", "Nombre": "Veurys Antonio", "Apellido(s)": "Gonzalez Batista", "Tarea 1": "-", "Foro 2": "-", "Tarea 2": "-", "Foro 3": "-", "Tarea 3": "-", "Foro 4": "-", "Tarea 4": "-", "Foro 5": "-", "Tarea 5": "-", "Foro 6": "-", "Tarea 6": "-", "1 Parcial": "-", "Ex. Final": "-", "Foro 1": 3, "Total del curso (Real)": 3.0},
+      {"Matrícula": "100584901", "Nombre": "Alan Emilio", "Apellido(s)": "Gonzalez Encarnacion", "Tarea 1": 5, "Foro 2": 4, "Tarea 2": 5, "Foro 3": 4, "Tarea 3": 5, "Foro 4": 4, "Tarea 4": 5, "Foro 5": 4, "Tarea 5": 5, "Foro 6": 4, "Tarea 6": 20, "1 Parcial": 15, "Ex. Final": 14.21, "Foro 1": 3, "Total del curso (Real)": 97.21},
+      {"Matrícula": "100527679", "Nombre": "Juana America", "Apellido(s)": "Guzman Perez", "Tarea 1": 5, "Foro 2": 4, "Tarea 2": 4, "Foro 3": 4, "Tarea 3": 5, "Foro 4": 4, "Tarea 4": 5, "Foro 5": 4, "Tarea 5": 5, "Foro 6": 3, "Tarea 6": 20, "1 Parcial": 14.21, "Ex. Final": 12.63, "Foro 1": 3, "Total del curso (Real)": 92.84},
+      {"Matrícula": "100694802", "Nombre": "Aldo Yahir", "Apellido(s)": "Kingsley Polanco", "Tarea 1": 5, "Foro 2": "-", "Tarea 2": 4, "Foro 3": 4, "Tarea 3": 5, "Foro 4": 3, "Tarea 4": 5, "Foro 5": 4, "Tarea 5": 5, "Foro 6": 4, "Tarea 6": 20, "1 Parcial": 14.21, "Ex. Final": 13.42, "Foro 1": 3, "Total del curso (Real)": 89.63},
+      {"Matrícula": "100395059", "Nombre": "Claudia Scarlett", "Apellido(s)": "Lagares Vittini", "Tarea 1": 5, "Foro 2": 4, "Tarea 2": 5, "Foro 3": 4, "Tarea 3": 5, "Foro 4": 4, "Tarea 4": 5, "Foro 5": 4, "Tarea 5": 5, "Foro 6": 4, "Tarea 6": 20, "1 Parcial": 15, "Ex. Final": 12.63, "Foro 1": 3, "Total del curso (Real)": 95.63},
+      {"Matrícula": "100593217", "Nombre": "Esthefani Ismendal", "Apellido(s)": "Liberato Adames", "Tarea 1": 5, "Foro 2": 4, "Tarea 2": 5, "Foro 3": 4, "Tarea 3": 5, "Foro 4": 4, "Tarea 4": 5, "Foro 5": 4, "Tarea 5": 5, "Foro 6": 4, "Tarea 6": 20, "1 Parcial": 14.21, "Ex. Final": 13.42, "Foro 1": 3, "Total del curso (Real)": 95.63},
+      {"Matrícula": "100611196", "Nombre": "Jefersson", "Apellido(s)": "Luciano Diaz", "Tarea 1": "-", "Foro 2": 4, "Tarea 2": 4, "Foro 3": 4, "Tarea 3": 5, "Foro 4": 4, "Tarea 4": 5, "Foro 5": 3, "Tarea 5": 5, "Foro 6": 4, "Tarea 6": 20, "1 Parcial": 14.21, "Ex. Final": 14.21, "Foro 1": 2, "Total del curso (Real)": 88.42},
+      {"Matrícula": "100635174", "Nombre": "Raphy Jancier", "Apellido(s)": "Luna Galvez", "Tarea 1": 5, "Foro 2": 4, "Tarea 2": 5, "Foro 3": "-", "Tarea 3": 5, "Foro 4": 4, "Tarea 4": 5, "Foro 5": 4, "Tarea 5": 5, "Foro 6": "-", "Tarea 6": 20, "1 Parcial": 15, "Ex. Final": 13.42, "Foro 1": 3, "Total del curso (Real)": 88.42},
+      {"Matrícula": "100693115", "Nombre": "Jose Miguel", "Apellido(s)": "Martinez Santos", "Tarea 1": "-", "Foro 2": "-", "Tarea 2": 5, "Foro 3": "-", "Tarea 3": 5, "Foro 4": 2, "Tarea 4": 5, "Foro 5": "-", "Tarea 5": 5, "Foro 6": "-", "Tarea 6": 20, "1 Parcial": 13.42, "Ex. Final": 13.42, "Foro 1": 2, "Total del curso (Real)": 70.84},
+      {"Matrícula": "100523116", "Nombre": "Isaac", "Apellido(s)": "Matos Feliz", "Tarea 1": 4.5, "Foro 2": "-", "Tarea 2": "-", "Foro 3": "-", "Tarea 3": "-", "Foro 4": "-", "Tarea 4": "-", "Foro 5": "-", "Tarea 5": "-", "Foro 6": "-", "Tarea 6": "-", "1 Parcial": "-", "Ex. Final": "-", "Foro 1": "-", "Total del curso (Real)": 4.5},
+      {"Matrícula": "100551313", "Nombre": "Flavio Junior", "Apellido(s)": "Matos Piantini", "Tarea 1": 5, "Foro 2": 2, "Tarea 2": 5, "Foro 3": 4, "Tarea 3": 5, "Foro 4": 2, "Tarea 4": 5, "Foro 5": "-", "Tarea 5": 5, "Foro 6": "-", "Tarea 6": 20, "1 Parcial": 14.21, "Ex. Final": 14.21, "Foro 1": 3, "Total del curso (Real)": 84.42},
+      {"Matrícula": "100634386", "Nombre": "Karelin Diadel", "Apellido(s)": "Mercedes Mateo", "Tarea 1": 4.75, "Foro 2": 4, "Tarea 2": 5, "Foro 3": 4, "Tarea 3": 5, "Foro 4": 4, "Tarea 4": 5, "Foro 5": 4, "Tarea 5": 5, "Foro 6": 4, "Tarea 6": 20, "1 Parcial": 13.42, "Ex. Final": 14.21, "Foro 1": 3, "Total del curso (Real)": 95.38},
+      {"Matrícula": "100596484", "Nombre": "Yarlin", "Apellido(s)": "Minaya Aragones", "Tarea 1": 4.75, "Foro 2": 4, "Tarea 2": 5, "Foro 3": 4, "Tarea 3": 5, "Foro 4": 4, "Tarea 4": 5, "Foro 5": 3, "Tarea 5": 5, "Foro 6": 3, "Tarea 6": 20, "1 Parcial": 11.84, "Ex. Final": 13.42, "Foro 1": "-", "Total del curso (Real)": 88.01},
+      {"Matrícula": "AD0627", "Nombre": "Fermina", "Apellido(s)": "Moreno P", "Tarea 1": 5, "Foro 2": 4, "Tarea 2": 4.5, "Foro 3": 4, "Tarea 3": 5, "Foro 4": 4, "Tarea 4": 5, "Foro 5": 4, "Tarea 5": 5, "Foro 6": 4, "Tarea 6": 20, "1 Parcial": 15, "Ex. Final": 12.63, "Foro 1": 3, "Total del curso (Real)": 95.13},
+      {"Matrícula": "100707008", "Nombre": "Alexis", "Apellido(s)": "Moreno Rodriguez", "Tarea 1": 5, "Foro 2": 4, "Tarea 2": 4.5, "Foro 3": 4, "Tarea 3": 5, "Foro 4": 4, "Tarea 4": 5, "Foro 5": 4, "Tarea 5": 5, "Foro 6": 4, "Tarea 6": 20, "1 Parcial": 15, "Ex. Final": 14.21, "Foro 1": 3, "Total del curso (Real)": 96.71},
+      {"Matrícula": "100638310", "Nombre": "Ricardo Andres", "Apellido(s)": "Morillo Garcia", "Tarea 1": "-", "Foro 2": "-", "Tarea 2": "-", "Foro 3": "-", "Tarea 3": "-", "Foro 4": "-", "Tarea 4": "-", "Foro 5": "-", "Tarea 5": "-", "Foro 6": "-", "Tarea 6": "-", "1 Parcial": "-", "Ex. Final": "-", "Foro 1": "-", "Total del curso (Real)": 0.0},
+      {"Matrícula": "100664585", "Nombre": "Karla Loren", "Apellido(s)": "Muñoz Martinez", "Tarea 1": 5, "Foro 2": 4, "Tarea 2": 4, "Foro 3": 4, "Tarea 3": 5, "Foro 4": 4, "Tarea 4": 5, "Foro 5": 4, "Tarea 5": 5, "Foro 6": 4, "Tarea 6": 20, "1 Parcial": 15, "Ex. Final": 14.21, "Foro 1": 3, "Total del curso (Real)": 96.21},
+      {"Matrícula": "100627600", "Nombre": "Junior Enrique", "Apellido(s)": "Perez Melo", "Tarea 1": 5, "Foro 2": 4, "Tarea 2": 5, "Foro 3": 4, "Tarea 3": 5, "Foro 4": 4, "Tarea 4": 5, "Foro 5": 4, "Tarea 5": 5, "Foro 6": 4, "Tarea 6": 20, "1 Parcial": 15, "Ex. Final": 15, "Foro 1": 3, "Total del curso (Real)": 98.0},
+      {"Matrícula": "100157607", "Nombre": "Juan Agustin", "Apellido(s)": "Pinales Garcia", "Tarea 1": "-", "Foro 2": "-", "Tarea 2": "-", "Foro 3": "-", "Tarea 3": "-", "Foro 4": "-", "Tarea 4": "-", "Foro 5": "-", "Tarea 5": "-", "Foro 6": "-", "Tarea 6": "-", "1 Parcial": "-", "Ex. Final": "-", "Foro 1": "-", "Total del curso (Real)": 0.0},
+      {"Matrícula": "100603729", "Nombre": "Gabriel Enrique", "Apellido(s)": "Rafael Callo", "Tarea 1": 5, "Foro 2": 4, "Tarea 2": 4, "Foro 3": 4, "Tarea 3": 5, "Foro 4": 4, "Tarea 4": 5, "Foro 5": 4, "Tarea 5": 5, "Foro 6": 4, "Tarea 6": 20, "1 Parcial": 15, "Ex. Final": 14.21, "Foro 1": 3, "Total del curso (Real)": 96.21},
+      {"Matrícula": "100549067", "Nombre": "Johelyn", "Apellido(s)": "Ramirez Cabral", "Tarea 1": 4.5, "Foro 2": 4, "Tarea 2": 5, "Foro 3": 4, "Tarea 3": 5, "Foro 4": 4, "Tarea 4": 5, "Foro 5": 4, "Tarea 5": 5, "Foro 6": 4, "Tarea 6": 20, "1 Parcial": 14.21, "Ex. Final": 14.21, "Foro 1": 3, "Total del curso (Real)": 95.92},
+      {"Matrícula": "100675069", "Nombre": "Manuel Leonardo", "Apellido(s)": "Ramirez Duran", "Tarea 1": 4.5, "Foro 2": 4, "Tarea 2": 4, "Foro 3": 4, "Tarea 3": 5, "Foro 4": 4, "Tarea 4": 5, "Foro 5": 4, "Tarea 5": 5, "Foro 6": 4, "Tarea 6": 20, "1 Parcial": 15, "Ex. Final": 14.21, "Foro 1": 3, "Total del curso (Real)": 95.71},
+      {"Matrícula": "100646291", "Nombre": "Amaurys", "Apellido(s)": "Ramon Garcia", "Tarea 1": 4, "Foro 2": 4, "Tarea 2": 5, "Foro 3": 2, "Tarea 3": 5, "Foro 4": 2, "Tarea 4": 5, "Foro 5": 3, "Tarea 5": 5, "Foro 6": 3, "Tarea 6": 20, "1 Parcial": 14.21, "Ex. Final": "-", "Foro 1": 3, "Total del curso (Real)": 75.21},
+      {"Matrícula": "100599539", "Nombre": "Yulvis", "Apellido(s)": "Reyes Perez", "Tarea 1": 4.75, "Foro 2": 4, "Tarea 2": 4.5, "Foro 3": 4, "Tarea 3": 5, "Foro 4": 4, "Tarea 4": 5, "Foro 5": 4, "Tarea 5": 5, "Foro 6": "-", "Tarea 6": "-", "1 Parcial": 15, "Ex. Final": "-", "Foro 1": 3, "Total del curso (Real)": 58.25},
+      {"Matrícula": "100523553", "Nombre": "Bryan", "Apellido(s)": "Rodriguez Abad", "Tarea 1": 5, "Foro 2": 4, "Tarea 2": 5, "Foro 3": 4, "Tarea 3": 5, "Foro 4": 4, "Tarea 4": 5, "Foro 5": 4, "Tarea 5": 5, "Foro 6": 4, "Tarea 6": 20, "1 Parcial": 14.21, "Ex. Final": 13.42, "Foro 1": 3, "Total del curso (Real)": 95.63},
+      {"Matrícula": "100611353", "Nombre": "Junior Enmanuel", "Apellido(s)": "Rodriguez Mateo", "Tarea 1": 4.5, "Foro 2": 4, "Tarea 2": 4.5, "Foro 3": 4, "Tarea 3": 5, "Foro 4": 4, "Tarea 4": 5, "Foro 5": 4, "Tarea 5": 5, "Foro 6": 4, "Tarea 6": 20, "1 Parcial": 15, "Ex. Final": 13.42, "Foro 1": 3, "Total del curso (Real)": 95.42},
+      {"Matrícula": "100689305", "Nombre": "Kumer", "Apellido(s)": "Rodriguez Payano", "Tarea 1": 5, "Foro 2": "-", "Tarea 2": 3, "Foro 3": "-", "Tarea 3": 5, "Foro 4": "-", "Tarea 4": 5, "Foro 5": "-", "Tarea 5": 5, "Foro 6": "-", "Tarea 6": "-", "1 Parcial": 11.84, "Ex. Final": "-", "Foro 1": "-", "Total del curso (Real)": 34.84},
+      {"Matrícula": "100573805", "Nombre": "Raymon", "Apellido(s)": "Rodriguez Suarez", "Tarea 1": 4.75, "Foro 2": "-", "Tarea 2": "-", "Foro 3": "-", "Tarea 3": "-", "Foro 4": "-", "Tarea 4": "-", "Foro 5": "-", "Tarea 5": "-", "Foro 6": "-", "Tarea 6": "-", "1 Parcial": "-", "Ex. Final": "-", "Foro 1": 3, "Total del curso (Real)": 7.75},
+      {"Matrícula": "935176", "Nombre": "Francisco", "Apellido(s)": "Rosario Brito", "Tarea 1": 5, "Foro 2": 4, "Tarea 2": 5, "Foro 3": 4, "Tarea 3": 5, "Foro 4": 4, "Tarea 4": 5, "Foro 5": 4, "Tarea 5": 5, "Foro 6": 4, "Tarea 6": 20, "1 Parcial": 14.21, "Ex. Final": 14.21, "Foro 1": 3, "Total del curso (Real)": 96.42},
+      {"Matrícula": "100556399", "Nombre": "Yelfry", "Apellido(s)": "Sanchez Cordero", "Tarea 1": "-", "Foro 2": 4, "Tarea 2": 5, "Foro 3": "-", "Tarea 3": 5, "Foro 4": 4, "Tarea 4": 5, "Foro 5": 4, "Tarea 5": 5, "Foro 6": 4, "Tarea 6": 20, "1 Parcial": 13.42, "Ex. Final": 14.21, "Foro 1": "-", "Total del curso (Real)": 83.63},
+      {"Matrícula": "100673781", "Nombre": "Janny Hayhanny", "Apellido(s)": "Santiago Rivas", "Tarea 1": 5, "Foro 2": 4, "Tarea 2": 5, "Foro 3": 4, "Tarea 3": 5, "Foro 4": 4, "Tarea 4": 5, "Foro 5": 4, "Tarea 5": "-", "Foro 6": 4, "Tarea 6": 20, "1 Parcial": 15, "Ex. Final": 14.21, "Foro 1": 3, "Total del curso (Real)": 92.21},
+      {"Matrícula": "100523719", "Nombre": "Raymond Manuel", "Apellido(s)": "Saviñon Perez", "Tarea 1": "-", "Foro 2": "-", "Tarea 2": "-", "Foro 3": "-", "Tarea 3": "-", "Foro 4": "-", "Tarea 4": "-", "Foro 5": "-", "Tarea 5": "-", "Foro 6": "-", "Tarea 6": "-", "1 Parcial": "-", "Ex. Final": "-", "Foro 1": "-", "Total del curso (Real)": 0.0},
+      {"Matrícula": "100653962", "Nombre": "Maxuel Pablo", "Apellido(s)": "Sierra Sierra", "Tarea 1": 5, "Foro 2": "-", "Tarea 2": 5, "Foro 3": "-", "Tarea 3": 5, "Foro 4": 3, "Tarea 4": 5, "Foro 5": 4, "Tarea 5": 5, "Foro 6": "-", "Tarea 6": 20, "1 Parcial": "-", "Ex. Final": 13.42, "Foro 1": 3, "Total del curso (Real)": 68.42},
+      {"Matrícula": "100481850", "Nombre": "Abel", "Apellido(s)": "Taveras Saba", "Tarea 1": 4.5, "Foro 2": 2, "Tarea 2": 3, "Foro 3": 4, "Tarea 3": 5, "Foro 4": 4, "Tarea 4": 5, "Foro 5": 3, "Tarea 5": 5, "Foro 6": 4, "Tarea 6": 20, "1 Parcial": 15, "Ex. Final": 14.21, "Foro 1": 3, "Total del curso (Real)": 91.71},
+      {"Matrícula": "100697087", "Nombre": "Yaneifry", "Apellido(s)": "Ureña Marcelino", "Tarea 1": 5, "Foro 2": 4, "Tarea 2": 5, "Foro 3": 4, "Tarea 3": 5, "Foro 4": 4, "Tarea 4": 5, "Foro 5": 4, "Tarea 5": 5, "Foro 6": 4, "Tarea 6": 20, "1 Parcial": 15, "Ex. Final": 15, "Foro 1": 3, "Total del curso (Real)": 98.0},
+      {"Matrícula": "100548334", "Nombre": "Fernando Stiward", "Apellido(s)": "Zabala Lorenzo", "Tarea 1": 5, "Foro 2": 4, "Tarea 2": 4, "Foro 3": 3, "Tarea 3": 5, "Foro 4": 4, "Tarea 4": 5, "Foro 5": 4, "Tarea 5": 5, "Foro 6": 4, "Tarea 6": 20, "1 Parcial": 14.21, "Ex. Final": 12.63, "Foro 1": 3, "Total del curso (Real)": 92.84}
+    ];
+
+    const FORMSPREE_ENDPOINT = "https://formspree.io/f/mljnddrd";
+    const DESTINATARIO_EMAIL = "bcastillo59@uasd.edu.do";
+    const FOROS_KEYS = ["Foro 1", "Foro 2", "Foro 3", "Foro 4", "Foro 5", "Foro 6"];
+    const TAREAS_KEYS = ["Tarea 1", "Tarea 2", "Tarea 3", "Tarea 4", "Tarea 5", "Tarea 6"];
+    const EVAL_KEYS = ["1 Parcial", "Ex. Final"];
+
+    let currentStudent = null;
+    let lastGeneratedEmailText = "";
+
+    // Referencias DOM
+    const searchForm = document.getElementById("searchForm");
+    const matriculaInput = document.getElementById("matriculaInput");
+    const searchError = document.getElementById("searchError");
+    const searchErrorMsg = document.getElementById("searchErrorMsg");
+    const resultSection = document.getElementById("resultSection");
+
+    const studentMatriculaBadge = document.getElementById("studentMatriculaBadge");
+    const studentFullName = document.getElementById("studentFullName");
+    const studentTotalScore = document.getElementById("studentTotalScore");
+    const studentStatusBadge = document.getElementById("studentStatusBadge");
+
+    const forosList = document.getElementById("forosList");
+    const tareasList = document.getElementById("tareasList");
+    const evaluacionesList = document.getElementById("evaluacionesList");
+
+    const toggleReportBtn = document.getElementById("toggleReportBtn");
+    const closeReportBtn = document.getElementById("closeReportBtn");
+    const reportSection = document.getElementById("reportSection");
+    const reportForosCheckboxes = document.getElementById("reportForosCheckboxes");
+    const reportTareasCheckboxes = document.getElementById("reportTareasCheckboxes");
+    const reportWhatsapp = document.getElementById("reportWhatsapp");
+    const reportComment = document.getElementById("reportComment");
+    const reportForm = document.getElementById("reportForm");
+    const reportValidationAlert = document.getElementById("reportValidationAlert");
+    const reportValidationMsg = document.getElementById("reportValidationMsg");
+    const submitReportBtn = document.getElementById("submitReportBtn");
+    const submitBtnIcon = document.getElementById("submitBtnIcon");
+    const submitBtnSpinner = document.getElementById("submitBtnSpinner");
+    const submitBtnText = document.getElementById("submitBtnText");
+
+    const emailConfirmationPanel = document.getElementById("emailConfirmationPanel");
+    const previewEmailSubject = document.getElementById("previewEmailSubject");
+    const previewEmailBody = document.getElementById("previewEmailBody");
+    const copyReportBtn = document.getElementById("copyReportBtn");
+    const copySuccessFeedback = document.getElementById("copySuccessFeedback");
+
+    const emailErrorPanel = document.getElementById("emailErrorPanel");
+    const emailErrorMessage = document.getElementById("emailErrorMessage");
+    const errorFallbackBody = document.getElementById("errorFallbackBody");
+    const copyFallbackBtn = document.getElementById("copyFallbackBtn");
+    const copyFallbackFeedback = document.getElementById("copyFallbackFeedback");
+
+    // Normaliza matrículas para comparación insensible a mayúsculas y espacios
+    function normalizeMatricula(val) {
+      return String(val || "").replace(/\s+/g, "").toLowerCase();
+    }
+
+    // Formatea un valor numérico o devuelve "-"
+    function formatGrade(val) {
+      if (val === "-" || val === null || val === undefined || val === "") {
+        return "-";
+      }
+      const num = Number(val);
+      return Number.isInteger(num) ? num.toString() : num.toFixed(2);
+    }
+
+    // Renderiza las filas de calificación en una tarjeta de categoría
+    function renderGradeItems(container, keys, student) {
+      container.innerHTML = "";
+      keys.forEach((key) => {
+        const rawVal = student[key];
+        const isMissing = rawVal === "-" || rawVal === null || rawVal === undefined;
+        const formatted = formatGrade(rawVal);
+
+        const row = document.createElement("div");
+        row.className = `flex items-center justify-between px-3.5 py-2.5 rounded-lg border ${
+          isMissing
+            ? "bg-amber-50/90 border-amber-300/80"
+            : "bg-white border-slate-200/80"
+        }`;
+
+        const labelSpan = document.createElement("span");
+        labelSpan.className = "text-sm font-semibold text-slate-700";
+        labelSpan.textContent = key;
+
+        const valueBadge = document.createElement("span");
+        if (isMissing) {
+          valueBadge.className =
+            "inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-200/90 text-amber-900 border border-amber-300";
+          valueBadge.textContent = "Sin calificación (-)";
+        } else {
+          valueBadge.className =
+            "inline-flex items-center px-2.5 py-0.5 rounded-md text-sm font-bold bg-[#003366]/10 text-[#003366]";
+          valueBadge.textContent = `${formatted} pts`;
+        }
+
+        row.appendChild(labelSpan);
+        row.appendChild(valueBadge);
+        container.appendChild(row);
+      });
+    }
+
+    // Renderiza los checkboxes de reporte para Foros o Tareas
+    function renderReportCheckboxes(container, keys, student) {
+      container.innerHTML = "";
+      keys.forEach((key) => {
+        const rawVal = student[key];
+        const isMissing = rawVal === "-" || rawVal === null || rawVal === undefined;
+        const formatted = formatGrade(rawVal);
+        const checkboxId = `chk_${key.replace(/\s+/g, "_")}`;
+
+        const label = document.createElement("label");
+        label.setAttribute("for", checkboxId);
+        label.className = `flex items-center justify-between p-2.5 rounded-lg border cursor-pointer transition select-none ${
+          isMissing
+            ? "bg-amber-50/70 border-amber-300/80 hover:bg-amber-100/70"
+            : "bg-white border-slate-200 hover:bg-slate-100/80"
+        }`;
+
+        const leftWrap = document.createElement("div");
+        leftWrap.className = "flex items-center gap-2.5";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.id = checkboxId;
+        checkbox.name = "activity";
+        checkbox.value = key;
+        checkbox.dataset.grade = isMissing ? "Sin nota (-)" : `${formatted} pts`;
+        checkbox.className = "w-4 h-4 rounded text-[#003366] focus:ring-[#003366] border-slate-300 cursor-pointer";
+
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "text-sm font-semibold text-slate-800";
+        nameSpan.textContent = key;
+
+        leftWrap.appendChild(checkbox);
+        leftWrap.appendChild(nameSpan);
+
+        const statusSpan = document.createElement("span");
+        if (isMissing) {
+          statusSpan.className = "text-xs font-bold px-2 py-0.5 rounded bg-amber-200 text-amber-900";
+          statusSpan.textContent = "Sin nota (-)";
+        } else {
+          statusSpan.className = "text-xs font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-600";
+          statusSpan.textContent = `Nota actual: ${formatted}`;
+        }
+
+        label.appendChild(leftWrap);
+        label.appendChild(statusSpan);
+        container.appendChild(label);
+      });
+    }
+
+    // Muestra el detalle completo de un estudiante
+    function displayStudent(student) {
+      currentStudent = student;
+      searchError.classList.add("hidden");
+      resultSection.classList.remove("hidden");
+
+      // Reiniciar estado de sección de reporte
+      reportSection.classList.add("hidden");
+      emailConfirmationPanel.classList.add("hidden");
+      emailErrorPanel.classList.add("hidden");
+      reportValidationAlert.classList.add("hidden");
+      copySuccessFeedback.classList.add("hidden");
+      copyFallbackFeedback.classList.add("hidden");
+      reportWhatsapp.value = "";
+      reportComment.value = "";
+      setSubmittingState(false);
+
+      const fullName = `${student["Nombre"]} ${student["Apellido(s)"]}`.trim();
+      const total = Number(student["Total del curso (Real)"] || 0);
+      const passed = total >= 70;
+
+      studentMatriculaBadge.textContent = `Matrícula: ${student["Matrícula"]}`;
+      studentFullName.textContent = fullName;
+      studentTotalScore.textContent = total.toFixed(2);
+
+      if (passed) {
+        studentStatusBadge.textContent = "Aprobado";
+        studentStatusBadge.className =
+          "px-3.5 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wide shadow-sm bg-emerald-500 text-white border border-emerald-300/40";
+      } else {
+        studentStatusBadge.textContent = "Reprobado";
+        studentStatusBadge.className =
+          "px-3.5 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wide shadow-sm bg-red-500 text-white border border-red-300/40";
+      }
+
+      renderGradeItems(forosList, FOROS_KEYS, student);
+      renderGradeItems(tareasList, TAREAS_KEYS, student);
+      renderGradeItems(evaluacionesList, EVAL_KEYS, student);
+
+      renderReportCheckboxes(reportForosCheckboxes, FOROS_KEYS, student);
+      renderReportCheckboxes(reportTareasCheckboxes, TAREAS_KEYS, student);
+
+      resultSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    // Evento de búsqueda
+    searchForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const query = normalizeMatricula(matriculaInput.value);
+
+      if (!query) {
+        resultSection.classList.add("hidden");
+        searchErrorMsg.textContent = "Por favor, escribe tu número de matrícula antes de consultar.";
+        searchError.classList.remove("hidden");
+        matriculaInput.focus();
+        return;
+      }
+
+      const found = STUDENTS_DATA.find(
+        (st) => normalizeMatricula(st["Matrícula"]) === query
+      );
+
+      if (!found) {
+        resultSection.classList.add("hidden");
+        searchErrorMsg.textContent = `No se encontró ningún estudiante con la matrícula "${matriculaInput.value.trim()}" en la sección INF5240-3.`;
+        searchError.classList.remove("hidden");
+        return;
+      }
+
+      displayStudent(found);
+    });
+
+    // Abrir / desplegar sección de reporte
+    toggleReportBtn.addEventListener("click", () => {
+      reportSection.classList.remove("hidden");
+      reportValidationAlert.classList.add("hidden");
+      reportSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    // Cerrar sección de reporte
+    closeReportBtn.addEventListener("click", () => {
+      reportSection.classList.add("hidden");
+    });
+
+    // Controla el estado de carga del botón de envío
+    function setSubmittingState(isSubmitting) {
+      submitReportBtn.disabled = isSubmitting;
+      if (isSubmitting) {
+        submitBtnIcon.classList.add("hidden");
+        submitBtnSpinner.classList.remove("hidden");
+        submitBtnText.textContent = "Enviando reporte...";
+      } else {
+        submitBtnIcon.classList.remove("hidden");
+        submitBtnSpinner.classList.add("hidden");
+        submitBtnText.textContent = "Enviar informe al maestro";
+      }
+    }
+
+    // Función auxiliar para copiar texto al portapapeles
+    function copyTextToClipboard(text, feedbackElement) {
+      if (!text) return;
+      const tempTextarea = document.createElement("textarea");
+      tempTextarea.value = text;
+      tempTextarea.style.position = "fixed";
+      tempTextarea.style.left = "-9999px";
+      document.body.appendChild(tempTextarea);
+      tempTextarea.select();
+
+      try {
+        document.execCommand("copy");
+        feedbackElement.classList.remove("hidden");
+      } catch (err) {
+        feedbackElement.textContent = "Selecciona el texto de arriba y cópialo manualmente.";
+        feedbackElement.classList.remove("hidden");
+      } finally {
+        document.body.removeChild(tempTextarea);
+      }
+    }
+
+    // Envío real del informe mediante Formspree
+    reportForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentStudent) return;
+
+      const checkedBoxes = Array.from(
+        reportForm.querySelectorAll('input[name="activity"]:checked')
+      );
+
+      if (checkedBoxes.length === 0) {
+        reportValidationMsg.textContent = "Debes marcar al menos una tarea o foro antes de enviar el informe.";
+        reportValidationAlert.classList.remove("hidden");
+        emailConfirmationPanel.classList.add("hidden");
+        emailErrorPanel.classList.add("hidden");
+        return;
+      }
+
+      const whatsappRaw = reportWhatsapp.value.trim();
+      const whatsappDigits = whatsappRaw.replace(/\D/g, "");
+
+      if (!whatsappRaw) {
+        reportValidationMsg.textContent = "Debes ingresar tu número de WhatsApp de manera obligatoria.";
+        reportValidationAlert.classList.remove("hidden");
+        emailConfirmationPanel.classList.add("hidden");
+        emailErrorPanel.classList.add("hidden");
+        reportWhatsapp.focus();
+        return;
+      }
+
+      if (whatsappDigits.length < 10) {
+        reportValidationMsg.textContent = "Por favor, ingresa un número de WhatsApp válido de al menos 10 dígitos (ej: 809-000-0000).";
+        reportValidationAlert.classList.remove("hidden");
+        emailConfirmationPanel.classList.add("hidden");
+        emailErrorPanel.classList.add("hidden");
+        reportWhatsapp.focus();
+        return;
+      }
+
+      reportValidationAlert.classList.add("hidden");
+      emailConfirmationPanel.classList.add("hidden");
+      emailErrorPanel.classList.add("hidden");
+      copySuccessFeedback.classList.add("hidden");
+      copyFallbackFeedback.classList.add("hidden");
+
+      const fullName = `${currentStudent["Nombre"]} ${currentStudent["Apellido(s)"]}`.trim();
+      const matricula = currentStudent["Matrícula"];
+      const totalActual = `${Number(currentStudent["Total del curso (Real)"] || 0).toFixed(2)} pts`;
+      const commentText = reportComment.value.trim() || "(Sin comentario adicional)";
+
+      const now = new Date();
+      const dateStr = now.toLocaleDateString("es-DO", {
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+      });
+      const timeStr = now.toLocaleTimeString("es-DO", {
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+      const fechaHoraReporte = `${dateStr} a las ${timeStr}`;
+
+      const activitiesList = checkedBoxes
+        .map((chk) => `• ${chk.value} (Estado actual en acta: ${chk.dataset.grade})`)
+        .join("\n");
+
+      const subject = `Reporte INF5240-3 | ${matricula} - ${fullName}`;
+      const formattedSummary = [
+        `Asignatura: INF5240-3`,
+        `Estudiante: ${fullName}`,
+        `Matrícula: ${matricula}`,
+        `WhatsApp: ${whatsappRaw}`,
+        `Total actual en el curso: ${totalActual}`,
+        `Fecha y hora del reporte: ${fechaHoraReporte}`,
+        ``,
+        `Actividades marcadas (${checkedBoxes.length}):`,
+        activitiesList,
+        ``,
+        `Comentario del estudiante:`,
+        commentText
+      ].join("\n");
+
+      lastGeneratedEmailText = `Para: ${DESTINATARIO_EMAIL}\nAsunto: ${subject}\n\n${formattedSummary}`;
+
+      const payload = {
+        _subject: subject,
+        Asignatura: "INF5240-3",
+        Destinatario: DESTINATARIO_EMAIL,
+        Matricula: matricula,
+        Estudiante: fullName,
+        WhatsApp: whatsappRaw,
+        Total_Actual_Curso: totalActual,
+        Actividades_Reportadas: activitiesList,
+        Cantidad_Actividades: checkedBoxes.length,
+        Comentario_Estudiante: commentText,
+        Fecha_Hora_Reporte: fechaHoraReporte
+      };
+
+      setSubmittingState(true);
+
+      try {
+        const response = await fetch(FORMSPREE_ENDPOINT, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (response.ok) {
+          previewEmailSubject.textContent = subject;
+          previewEmailBody.textContent = formattedSummary;
+          emailConfirmationPanel.classList.remove("hidden");
+          emailConfirmationPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        } else {
+          let errorDetail = "El servidor de correo no pudo procesar el envío en este momento.";
+          try {
+            const errData = await response.json();
+            if (errData && errData.errors && errData.errors.length > 0) {
+              errorDetail = errData.errors.map((err) => err.message).join(" ");
+            }
+          } catch (_) {
+            // Mantener mensaje por defecto si la respuesta no es JSON
+          }
+          throw new Error(errorDetail);
+        }
+      } catch (error) {
+        emailErrorMessage.innerHTML = `${error.message || "Error de red al enviar el reporte."} Puedes copiar el informe abajo y enviarlo manualmente a <strong>bcastillo59@uasd.edu.do</strong>.`;
+        errorFallbackBody.textContent = lastGeneratedEmailText;
+        emailErrorPanel.classList.remove("hidden");
+        emailErrorPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      } finally {
+        setSubmittingState(false);
+      }
+    });
+
+    // Copiar comprobante exitoso al portapapeles
+    copyReportBtn.addEventListener("click", () => {
+      copyTextToClipboard(lastGeneratedEmailText, copySuccessFeedback);
+    });
+
+    // Copiar informe de respaldo en caso de error
+    copyFallbackBtn.addEventListener("click", () => {
+      copyTextToClipboard(lastGeneratedEmailText, copyFallbackFeedback);
+    });
+  </script>
+</body>
+</html>
